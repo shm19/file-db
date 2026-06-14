@@ -1,0 +1,16 @@
+{
+  "name": "file-db",
+  "version": "0.1.0",
+  "description": "A from-scratch file-based database engine in TypeScript",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.8"
+  }
+}
