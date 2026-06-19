@@ -58,10 +58,6 @@ const OFF_MAGIC = 0;
 const OFF_PAGE_SIZE = 4;
 const OFF_PAGE_COUNT = 8;
 
-function notImplemented(name: string): never {
-  throw new Error(`Pager.${name} is not implemented yet — that's your job!`);
-}
-
 export class Pager {
   private readonly fd: number;
   /** Total number of pages in the file, including the header page (page 0). */
@@ -87,7 +83,6 @@ export class Pager {
       buffer.writeUInt32BE(1, OFF_PAGE_COUNT); // page count is 1 for header page
       fs.writeSync(this.fd, buffer, 0, PAGE_SIZE, HEADER_PAGE_NO * PAGE_SIZE);
       this._pageCount = 1;
-      console.log("File created and header page written");
     } else {
       this.fd = fs.openSync(filePath, "r+");
       // create new buffer with same size as page and read the entire page size
@@ -105,7 +100,6 @@ export class Pager {
 
   /** How many pages currently exist in the file (including page 0). */
   get pageCount(): number {
-    console.log("Page count is: ", this._pageCount);
     return this._pageCount;
   }
 
@@ -120,7 +114,6 @@ export class Pager {
       throw new Error("Page number out of range");
     }
     fs.readSync(this.fd, buffer, 0, PAGE_SIZE, pageNo * PAGE_SIZE);
-    console.log("Page read at page number: ", pageNo);
     return buffer;
   }
 
@@ -137,7 +130,6 @@ export class Pager {
       throw new Error("Data length must be exactly PAGE_SIZE bytes");
     }
     fs.writeSync(this.fd, data, 0, PAGE_SIZE, pageNo * PAGE_SIZE);
-    console.log("Page written at page number: ", pageNo);
   }
 
   /**
@@ -153,7 +145,6 @@ export class Pager {
     const buffer = Buffer.alloc(PAGE_SIZE);
     fs.writeSync(this.fd, buffer, 0, PAGE_SIZE, this._pageCount * PAGE_SIZE);
     this._pageCount++;
-    console.log("New page allocated at page number: ", this._pageCount - 1);
     const buf = Buffer.alloc(4);
     buf.writeUInt32BE(this._pageCount, 0); // 4-byte buffer, count at offset 0
     fs.writeSync(this.fd, buf, 0, 4, HEADER_PAGE_NO * PAGE_SIZE + OFF_PAGE_COUNT);
